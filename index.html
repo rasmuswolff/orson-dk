@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Orsons hjemmeside">
+    <meta name="keywords" content="hund, labrador, orson, gul, gylden, rasmus, wolff, mette, strand, danmark, denmark">
+    <meta name="author" content="Rasmus Wolff">
+    <title>Orson.dk - en hund på nettet....</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="home-page">
+    <header>
+        <div class="header-container">
+            <nav>
+                <div class="nav-menu">
+                    <img src="images/bullet_nav.gif" alt="Info" title="Info" class="nav-icon">
+                    <div class="dropdown">
+                        <span class="dropdown-title">info</span>
+                        <a href="orsons_data.html">Orsons data</a>
+                    </div>
+                </div>
+                <div class="nav-menu">
+                    <img src="images/bullet_nav.gif" alt="Galleri" title="Galleri" class="nav-icon">
+                    <div class="dropdown">
+                        <span class="dropdown-title">galleri</span>
+                        <a href="orson_billeder.html">Orson billeder</a>
+                        <a href="orsons_venner.html">Orsons venner</a>
+                        <a href="video.html">Video</a>
+                    </div>
+                </div>
+                <div class="nav-menu">
+                    <img src="images/bullet_nav.gif" alt="Interaktivt" title="Interaktivt" class="nav-icon">
+                    <div class="dropdown">
+                        <span class="dropdown-title">interaktivt</span>
+                        <a href="tricks.html">Tricks</a>
+                        <a href="spil.html">Spil</a>
+                        <a href="skriv_til_o.html">Skriv til O</a>
+                        <a href="mailingliste.html">Mailingliste</a>
+                    </div>
+                </div>
+            </nav>
+            
+            <div class="logo">
+                <a href="index.html"><img src="images/orson_logo.gif" alt="Orson" width="90" height="79"></a>
+            </div>
+            
+            <div style="width: 100px;"></div>
+        </div>
+    </header>
+
+    <main>
+        <div class="content-box paw-bg">
+            <center>
+                <img src="images/orson_lydskrift.gif" alt="Orson"><br><br>
+                <h1>Velkommen til Orsons hjemmeside</h1>
+                <p style="text-align: center;">
+                    <a href="index_en.html">[ Click here for English version! ]</a>
+                </p>
+                <br>
+                <p style="text-align: left;">
+                    Orson er en sjov og lækker hund. Han har en stor familie spredt over flere kontinenter, og masser af venner. 
+                    Men da man jo ikke altid kan mødes og lege, kan man i stedet følge lidt med i Orsons liv og opvækst her på siden.
+                </p>
+                <br>
+                <p style="text-align: left;">
+                    Orsons hjemmeside bliver ikke rigtig opdateret i den grad den burde, men hvis du vil være sikker på at få besked når der bliver opdateret
+                    så tilmeld dig <a href="mailingliste.html">Orsons mailingliste</a>.
+                </p>
+                <br>
+                
+                <div id="visit-message"></div>
+                
+                <br><br>
+                <p style="text-align: center; font-size: 11px;">
+                    Siderne blev oprindeligt vedligeholdt af<br>
+                    Mette (mail@mettestrand.com)<br>
+                    <br>
+                    Siden blev senest opdateret den 12. september 2000<br>
+                    Moderniseret i 2026
+                </p>
+                <br>
+                <p style="text-align: center;">
+                    Vinder i Politikens<br>hjemmesidekonkurrence
+                </p>
+                <br><br>
+            </center>
+        </div>
+    </main>
+
+    <script src="js/main.js"></script>
+
+<script>
+document.querySelectorAll('.nav-menu').forEach(function(menu) {
+    menu.querySelector('.nav-icon').addEventListener('click', function(e) {
+        e.stopPropagation();
+        var wasOpen = menu.classList.contains('open');
+        document.querySelectorAll('.nav-menu.open').forEach(function(m) { m.classList.remove('open'); });
+        if (!wasOpen) menu.classList.add('open');
+    });
+});
+document.addEventListener('click', function() {
+    document.querySelectorAll('.nav-menu.open').forEach(function(m) { m.classList.remove('open'); });
+});
+</script>
+</body>
+</html>

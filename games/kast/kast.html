@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Orsons hjemmeside">
+  <meta name="keywords" content="hund, labrador, orson, gul, gylden, rasmus, wolff, mette, strand, danmark, denmark">
+  <meta name="author" content="Rasmus Wolff">
+  <title>Orson.dk - Flyvende Orson</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: #425560;
+      color: #ffffff;
+      font-family: Verdana, Arial, sans-serif;
+      padding: 15px;
+    }
+
+    h1 {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    #intro {
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 12px;
+      max-width: 820px;
+    }
+
+    #canvasWrapper {
+      max-width: 100%;
+      overflow-x: auto;
+    }
+
+    #gameCanvas {
+      display: block;
+      background: #818D9F;
+      cursor: default;
+      max-width: 100%;
+    }
+
+    #scorePanel {
+      margin-top: 8px;
+      font-size: 14px;
+      max-width: 820px;
+    }
+
+    #scorePanel span {
+      font-weight: bold;
+      color: #ffff00;
+    }
+
+    #message {
+      margin-top: 6px;
+      font-size: 14px;
+      color: #ffff00;
+      min-height: 20px;
+      font-style: italic;
+    }
+
+    a { color: #ffffff; }
+    a:hover { color: yellow; }
+  </style>
+</head>
+<body>
+
+<h1>Flyvende Orson</h1>
+<div id="intro">
+  Klik på katapulten for at skyde Orson gennem luften. Jo længere du holder museknappen nede<br>
+  jo længere vil Orson flyve. For at komme blive anerkendt som O-kaster, skal du have min have 300 point.
+</div>
+
+<div id="canvasWrapper">
+  <canvas id="gameCanvas" width="820" height="480"></canvas>
+</div>
+
+<div id="scorePanel">
+  Point:&nbsp;<span id="score2">0</span>&nbsp;&nbsp;&nbsp;
+  Total score:&nbsp;<span id="poengsum">0</span>&nbsp;&nbsp;&nbsp;
+  Forsøg tilbage:&nbsp;<span id="forsoek">10</span>
+</div>
+<div id="message"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var canvas = document.getElementById('gameCanvas');
+  var ctx = canvas.getContext('2d');
+
+  // ---- Image loading ----
+  var IMG = {};
+  var loadedCount = 0;
+  var totalImgs = 4;
+
+  function loadImg(key, src) {
+    var img = new Image();
+    img.onload = function () { loadedCount++; if (loadedCount >= totalImgs) draw(); };
+    img.onerror = function () { loadedCount++; if (loadedCount >= totalImgs) draw(); };
+    img.src = src;
+    IMG[key] = img;
+  }
+
+  loadImg('backdrop',    'backdrop.gif');
+  loadImg('katapultned', 'katapultned2.gif');
+  loadImg('katapultopp', 'katapultopp2.gif');
+  loadImg('ku',          'ku.gif');
+
+  // ---- Game state ----
+  var poeng   = 0;
+  var sum     = 0;
+  var forsok  = 10;
+  var kuflyr  = false;
+  var fired   = false;   // true = catapult in "up" position
+
+  // Ball canvas coordinates
+  var ballX = 40;
+  var ballY = 290;
+
+  // Animation variables (matching original logic exactly)
+  var animX = -10;
+  var animY = 1;
+  var tid   = 0;
+  var vind  = 0;
+
+  var isHolding  = false;
+  var startTime  = 0;
+  var animating  = false;
+  var rafId      = null;
+
+  // Frame throttle: run one animation step every STEP_MS milliseconds
+  var STEP_MS   = 22;
+  var lastStepT = 0;
+
+  // Catapult hit area in canvas coords (approximate image bounds)
+  var CAT_X = 28, CAT_Y = 286, CAT_W = 110, CAT_H = 110;
+
+  // ---- Score display ----
+  function updateDisplay() {
+    document.getElementById('score2').textContent  = poeng;
+    document.getElementById('poengsum').textContent = sum;
+    document.getElementById('forsoek').textContent  = forsok;
+  }
+
+  function showMsg(txt) {
+    document.getElementById('message').textContent = txt;
+  }
+
+  // ---- Scoring (exact same ranges as original) ----
+  function regnUtPoeng(score) {
+    if (score >= 598 && score < 607) return 50;
+    if ((score >= 580 && score < 598) || (score >= 607 && score < 625)) return 40;
+    if ((score >= 531 && score < 580) || (score >= 625 && score < 665)) return 30;
+    if ((score >= 508 && score < 531) || (score >= 665 && score < 691)) return 25;
+    if ((score >= 485 && score < 508) || (score >= 691 && score < 718)) return 20;
+    if ((score >= 448 && score < 485) || (score >= 718 && score < 753)) return 15;
+    if ((score >= 411 && score < 448) || (score >= 753 && score < 789)) return 10;
+    return -10;
+  }
+
+  // ---- Draw ----
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Background fill
+    ctx.fillStyle = '#818D9F';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Backdrop / target field
+    if (IMG.backdrop.complete && IMG.backdrop.naturalWidth > 0) {
+      ctx.drawImage(IMG.backdrop, 0, 150);
+    }
+
+    // Catapult
+    var catImg = fired ? IMG.katapultopp : IMG.katapultned;
+    if (catImg && catImg.complete && catImg.naturalWidth > 0) {
+      ctx.drawImage(catImg, 36, 300);
+    }
+
+    // Ball
+    if (IMG.ku.complete && IMG.ku.naturalWidth > 0) {
+      ctx.drawImage(IMG.ku, ballX, ballY);
+    }
+
+    // "Hold" charge indicator while holding
+    if (isHolding) {
+      var held = Date.now() - startTime;
+      var pct  = Math.min(held / 1400, 1);           // full at ~1.4s
+      ctx.fillStyle = 'rgba(0,0,0,0.4)';
+      ctx.fillRect(15, 420, 130, 14);
+      ctx.fillStyle = pct < 0.6 ? '#00cc00' : pct < 0.85 ? '#ffaa00' : '#ff3300';
+      ctx.fillRect(15, 420, Math.round(pct * 130), 14);
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(15, 420, 130, 14);
+    }
+  }
+
+  // ---- Animation loop ----
+  function animLoop(ts) {
+    if (!animating) return;
+
+    if (ts - lastStepT >= STEP_MS) {
+      lastStepT = ts;
+
+      if (animX < 16) {
+        // Update ball position (mirrors original exactly)
+        ballY = Math.pow(animX, 2) + 110;
+        ballX = animY * tid + 40 + (vind * 30);
+        animX++;
+        animY++;
+        draw();
+      } else {
+        // Ball has landed
+        var landed = Math.floor(ballX);
+        poeng = regnUtPoeng(landed);
+        sum  += poeng;
+        forsok--;
+        kuflyr   = false;
+        fired    = false;
+        animating = false;
+
+        updateDisplay();
+        showMsg(poeng > 0 ? '+' + poeng + ' point!' :
+                poeng === 0 ? '0 point!' : poeng + ' point! (udenfor)');
+        draw();
+
+        if (forsok <= 0) {
+          setTimeout(function () {
+            if (sum >= 300) {
+              showMsg('🎉 Det var flot! ' + sum + ' point! Du er jo for vild til det her! (Klik katapulten for nyt spil)');
+            } else {
+              showMsg('Dit totale antal point blev ' + sum + '. Du må lige øve dig lidt! (Klik katapulten for nyt spil)');
+            }
+            resetscore();
+          }, 250);
+        }
+        return;
+      }
+    }
+
+    rafId = requestAnimationFrame(animLoop);
+  }
+
+  // ---- Reset ----
+  function resetscore() {
+    poeng   = 0;
+    sum     = 0;
+    forsok  = 10;
+    ballX   = 40;
+    ballY   = 290;
+    animX   = -10;
+    animY   = 1;
+    fired   = false;
+    kuflyr  = false;
+    animating = false;
+    isHolding = false;
+    showMsg('');
+    updateDisplay();
+    draw();
+  }
+
+  // ---- Fire ----
+  function fireKu() {
+    if (!isHolding || kuflyr || animating) return;
+    isHolding = false;
+    var stopTime = Date.now();
+    tid = (stopTime - startTime) / 50;
+    kuflyr    = true;
+    fired     = true;
+    animating = true;
+    animX = -10;
+    animY = 1;
+    showMsg('');
+    lastStepT = 0;
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(animLoop);
+  }
+
+  // ---- Canvas coordinate helpers ----
+  function canvasCoords(e) {
+    var rect   = canvas.getBoundingClientRect();
+    var scaleX = canvas.width  / rect.width;
+    var scaleY = canvas.height / rect.height;
+    return {
+      x: (e.clientX - rect.left) * scaleX,
+      y: (e.clientY - rect.top)  * scaleY
+    };
+  }
+
+  function inCatapult(x, y) {
+    return x >= CAT_X && x <= CAT_X + CAT_W &&
+           y >= CAT_Y && y <= CAT_Y + CAT_H;
+  }
+
+  // ---- Mouse events ----
+  canvas.addEventListener('mousedown', function (e) {
+    if (kuflyr || animating) return;
+    var p = canvasCoords(e);
+    if (inCatapult(p.x, p.y)) {
+      isHolding = true;
+      startTime = Date.now();
+      ballX = 40; ballY = 290;
+      animX = -10; animY = 1;
+      vind = Math.random();
+      showMsg('Hold museknappen nede...');
+      draw();
+    }
+  });
+
+  function onMouseUp() {
+    if (isHolding) fireKu();
+  }
+  canvas.addEventListener('mouseup',   onMouseUp);
+  document.addEventListener('mouseup', onMouseUp);
+
+  // Redraw charge bar while holding
+  canvas.addEventListener('mousemove', function () {
+    if (isHolding) draw();
+  });
+
+  // ---- Touch events ----
+  canvas.addEventListener('touchstart', function (e) {
+    e.preventDefault();
+    if (kuflyr || animating) return;
+    var touch = e.touches[0];
+    var rect  = canvas.getBoundingClientRect();
+    var scaleX = canvas.width  / rect.width;
+    var scaleY = canvas.height / rect.height;
+    var tx = (touch.clientX - rect.left) * scaleX;
+    var ty = (touch.clientY - rect.top)  * scaleY;
+    if (inCatapult(tx, ty)) {
+      isHolding = true;
+      startTime = Date.now();
+      ballX = 40; ballY = 290;
+      animX = -10; animY = 1;
+      vind = Math.random();
+      showMsg('Hold fingeren nede...');
+      draw();
+    }
+  }, { passive: false });
+
+  canvas.addEventListener('touchend', function (e) {
+    e.preventDefault();
+    if (isHolding) fireKu();
+  }, { passive: false });
+
+  // ---- Init ----
+  updateDisplay();
+  draw();
+
+}());
+</script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skriv til Orson - Orson.dk</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <nav>
+                <div class="nav-menu">
+                    <img src="images/bullet_nav.gif" alt="Info" title="Info" class="nav-icon">
+                    <div class="dropdown">
+                        <span class="dropdown-title">info</span>
+                        <a href="orsons_data.html">Orsons data</a>
+                    </div>
+                </div>
+                <div class="nav-menu">
+                    <img src="images/bullet_nav.gif" alt="Galleri" title="Galleri" class="nav-icon">
+                    <div class="dropdown">
+                        <span class="dropdown-title">galleri</span>
+                        <a href="orson_billeder.html">Orson billeder</a>
+                        <a href="orsons_venner.html">Orsons venner</a>
+                        <a href="video.html">Video</a>
+                    </div>
+                </div>
+                <div class="nav-menu">
+                    <img src="images/bullet_nav.gif" alt="Interaktivt" title="Interaktivt" class="nav-icon">
+                    <div class="dropdown">
+                        <span class="dropdown-title">interaktivt</span>
+                        <a href="tricks.html">Tricks</a>
+                        <a href="spil.html">Spil</a>
+                        <a href="skriv_til_o.html">Skriv til O</a>
+                        <a href="mailingliste.html">Mailingliste</a>
+                    </div>
+                </div>
+            </nav>
+            <div class="logo">
+                <a href="index.html"><img src="images/orson_logo.gif" alt="Orson" width="90" height="79"></a>
+            </div>
+            <div style="width: 100px;"></div>
+        </div>
+    </header>
+    <main>
+        <div class="content-box paw-bg">
+            <h1>Skriv til Orson</h1>
+            <p>
+                Har du kommentarer, ris eller ros til Orson og hans hjemmeside, 
+                så skriv endelig til os! Vi vil elske at høre fra dig.
+            </p>
+            <br>
+            <p>
+                Måske har du en idé til et nyt trick Orson skal lære? 
+                Eller måske har du bare lyst til at sige hej?
+            </p>
+            <br>
+            <p style="font-style: italic;">
+                Bemærk: Dette er en arkiveret version af den oprindelige Orson.dk hjemmeside fra omkring år 2000.
+            </p>
+            <br><br>
+            <center><a href="index.html">Tilbage til forsiden</a></center>
+        </div>
+    </main>
+
+<script>
+document.querySelectorAll('.nav-menu').forEach(function(menu) {
+    menu.querySelector('.nav-icon').addEventListener('click', function(e) {
+        e.stopPropagation();
+        var wasOpen = menu.classList.contains('open');
+        document.querySelectorAll('.nav-menu.open').forEach(function(m) { m.classList.remove('open'); });
+        if (!wasOpen) menu.classList.add('open');
+    });
+});
+document.addEventListener('click', function() {
+    document.querySelectorAll('.nav-menu.open').forEach(function(m) { m.classList.remove('open'); });
+});
+</script>
+</body>
+</html>

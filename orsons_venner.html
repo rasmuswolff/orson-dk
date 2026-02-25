@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orsons Venner - Orson.dk</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <nav>
+                <div class="nav-menu">
+                    <img src="images/bullet_nav.gif" alt="Info" title="Info" class="nav-icon">
+                    <div class="dropdown">
+                        <span class="dropdown-title">info</span>
+                        <a href="orsons_data.html">Orsons data</a>
+                    </div>
+                </div>
+                <div class="nav-menu">
+                    <img src="images/bullet_nav.gif" alt="Galleri" title="Galleri" class="nav-icon">
+                    <div class="dropdown">
+                        <span class="dropdown-title">galleri</span>
+                        <a href="orson_billeder.html">Orson billeder</a>
+                        <a href="orsons_venner.html">Orsons venner</a>
+                        <a href="video.html">Video</a>
+                    </div>
+                </div>
+                <div class="nav-menu">
+                    <img src="images/bullet_nav.gif" alt="Interaktivt" title="Interaktivt" class="nav-icon">
+                    <div class="dropdown">
+                        <span class="dropdown-title">interaktivt</span>
+                        <a href="tricks.html">Tricks</a>
+                        <a href="spil.html">Spil</a>
+                        <a href="skriv_til_o.html">Skriv til O</a>
+                        <a href="mailingliste.html">Mailingliste</a>
+                    </div>
+                </div>
+            </nav>
+            <div class="logo">
+                <a href="index.html"><img src="images/orson_logo.gif" alt="Orson" width="90" height="79"></a>
+            </div>
+            <div style="width: 100px;"></div>
+        </div>
+    </header>
+    <main>
+        <div class="content-box paw-bg">
+            <h1>Orsons Venner</h1>
+            <p>
+                Orson har mange venner - både mennesker og hunde! Her er nogle af dem:
+            </p>
+            <br>
+            <div class="gallery">
+                <div class="gallery-item"><img src="photos/venner/alan.jpg" alt="Alan"></div>
+                <div class="gallery-item"><img src="photos/venner/betti.jpg" alt="Betti"></div>
+                <div class="gallery-item"><img src="photos/venner/bjorn.jpg" alt="Bjørn"></div>
+                <div class="gallery-item"><img src="photos/venner/calivera.jpg" alt="Calivera"></div>
+                <div class="gallery-item"><img src="photos/venner/catja.jpg" alt="Catja"></div>
+                <div class="gallery-item"><img src="photos/venner/charlie.jpg" alt="Charlie"></div>
+                <div class="gallery-item"><img src="photos/venner/constantin.jpg" alt="Constantin"></div>
+                <div class="gallery-item"><img src="photos/venner/gutte.jpg" alt="Gutte"></div>
+                <div class="gallery-item"><img src="photos/venner/ina.jpg" alt="Ina"></div>
+                <div class="gallery-item"><img src="photos/venner/inamisiu.jpg" alt="Ina og Misiu"></div>
+                <div class="gallery-item"><img src="photos/venner/java.jpg" alt="Java"></div>
+                <div class="gallery-item"><img src="photos/venner/julie.jpg" alt="Julie"></div>
+                <div class="gallery-item"><img src="photos/venner/jytmich.jpg" alt="Jytte og Michael"></div>
+                <div class="gallery-item"><img src="photos/venner/kasper.jpg" alt="Kasper"></div>
+                <div class="gallery-item"><img src="photos/venner/klaus.jpg" alt="Klaus"></div>
+                <div class="gallery-item"><img src="photos/venner/linda.jpg" alt="Linda"></div>
+                <div class="gallery-item"><img src="photos/venner/magna.jpg" alt="Magna"></div>
+                <div class="gallery-item"><img src="photos/venner/maja.jpg" alt="Maja"></div>
+                <div class="gallery-item"><img src="photos/venner/margitogbjarne.jpg" alt="Margit og Bjarne"></div>
+                <div class="gallery-item"><img src="photos/venner/mette.jpg" alt="Mette"></div>
+                <div class="gallery-item"><img src="photos/venner/mikey.jpg" alt="Mikey"></div>
+                <div class="gallery-item"><img src="photos/venner/muggilasse.jpg" alt="Muggi og Lasse"></div>
+                <div class="gallery-item"><img src="photos/venner/peter.jpg" alt="Peter"></div>
+                <div class="gallery-item"><img src="photos/venner/rasmus.jpg" alt="Rasmus"></div>
+                <div class="gallery-item"><img src="photos/venner/rikke.jpg" alt="Rikke"></div>
+                <div class="gallery-item"><img src="photos/venner/tanja.jpg" alt="Tanja"></div>
+                <div class="gallery-item"><img src="photos/venner/thomas.jpg" alt="Thomas"></div>
+                <div class="gallery-item"><img src="photos/venner/tove.jpg" alt="Tove"></div>
+                <div class="gallery-item"><img src="photos/venner/vibeke.jpg" alt="Vibeke"></div>
+            </div>
+            <br><br>
+            <center><a href="index.html">Tilbage til forsiden</a></center>
+        </div>
+    </main>
+    <script src="js/main.js"></script>
+
+<script>
+document.querySelectorAll('.nav-menu').forEach(function(menu) {
+    menu.querySelector('.nav-icon').addEventListener('click', function(e) {
+        e.stopPropagation();
+        var wasOpen = menu.classList.contains('open');
+        document.querySelectorAll('.nav-menu.open').forEach(function(m) { m.classList.remove('open'); });
+        if (!wasOpen) menu.classList.add('open');
+    });
+});
+document.addEventListener('click', function() {
+    document.querySelectorAll('.nav-menu.open').forEach(function(m) { m.classList.remove('open'); });
+});
+</script>
+</body>
+</html>

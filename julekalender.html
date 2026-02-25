@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Julekalender - Orson.dk</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <nav>
+                <div class="nav-menu">
+                    <img src="images/bullet_nav.gif" alt="Info" title="Info" class="nav-icon">
+                    <div class="dropdown">
+                        <span class="dropdown-title">info</span>
+                        <a href="orsons_data.html">Orsons data</a>
+                    </div>
+                </div>
+                <div class="nav-menu">
+                    <img src="images/bullet_nav.gif" alt="Galleri" title="Galleri" class="nav-icon">
+                    <div class="dropdown">
+                        <span class="dropdown-title">galleri</span>
+                        <a href="orson_billeder.html">Orson billeder</a>
+                        <a href="orsons_venner.html">Orsons venner</a>
+                        <a href="video.html">Video</a>
+                    </div>
+                </div>
+                <div class="nav-menu">
+                    <img src="images/bullet_nav.gif" alt="Interaktivt" title="Interaktivt" class="nav-icon">
+                    <div class="dropdown">
+                        <span class="dropdown-title">interaktivt</span>
+                        <a href="tricks.html">Tricks</a>
+                        <a href="spil.html">Spil</a>
+                        <a href="skriv_til_o.html">Skriv til O</a>
+                        <a href="mailingliste.html">Mailingliste</a>
+                    </div>
+                </div>
+            </nav>
+            <div class="logo">
+                <a href="index.html"><img src="images/orson_logo.gif" alt="Orson" width="90" height="79"></a>
+            </div>
+            <div style="width: 100px;"></div>
+        </div>
+    </header>
+    <main>
+        <div class="content-box paw-bg">
+            <h1>Orsons Julekalender</h1>
+            <p style="text-align: center;">
+                Klik på lågerne for at åbne dem og se Orsons juleoverraskelser!
+            </p>
+            <br>
+            <div class="calendar-grid">
+                <div class="calendar-door"><img src="games/julekalender/1lukket.gif" alt="Låge 1" data-day="1"></div>
+                <div class="calendar-door"><img src="games/julekalender/2lukket.gif" alt="Låge 2" data-day="2"></div>
+                <div class="calendar-door"><img src="games/julekalender/3lukket.gif" alt="Låge 3" data-day="3"></div>
+                <div class="calendar-door"><img src="games/julekalender/4lukket.gif" alt="Låge 4" data-day="4"></div>
+                <div class="calendar-door"><img src="games/julekalender/5lukket.gif" alt="Låge 5" data-day="5"></div>
+                <div class="calendar-door"><img src="games/julekalender/6lukket.gif" alt="Låge 6" data-day="6"></div>
+                <div class="calendar-door"><img src="games/julekalender/7lukket.gif" alt="Låge 7" data-day="7"></div>
+                <div class="calendar-door"><img src="games/julekalender/8lukket.gif" alt="Låge 8" data-day="8"></div>
+                <div class="calendar-door"><img src="games/julekalender/9lukket.gif" alt="Låge 9" data-day="9"></div>
+                <div class="calendar-door"><img src="games/julekalender/10lukket.gif" alt="Låge 10" data-day="10"></div>
+                <div class="calendar-door"><img src="games/julekalender/11lukket.gif" alt="Låge 11" data-day="11"></div>
+                <div class="calendar-door"><img src="games/julekalender/12lukket.gif" alt="Låge 12" data-day="12"></div>
+                <div class="calendar-door"><img src="games/julekalender/13lukket.gif" alt="Låge 13" data-day="13"></div>
+                <div class="calendar-door"><img src="games/julekalender/14lukket.gif" alt="Låge 14" data-day="14"></div>
+                <div class="calendar-door"><img src="games/julekalender/15lukket.gif" alt="Låge 15" data-day="15"></div>
+                <div class="calendar-door"><img src="games/julekalender/16lukket.gif" alt="Låge 16" data-day="16"></div>
+                <div class="calendar-door"><img src="games/julekalender/17lukket.gif" alt="Låge 17" data-day="17"></div>
+                <div class="calendar-door"><img src="games/julekalender/18lukket.gif" alt="Låge 18" data-day="18"></div>
+                <div class="calendar-door"><img src="games/julekalender/19lukket.gif" alt="Låge 19" data-day="19"></div>
+                <div class="calendar-door"><img src="games/julekalender/20lukket.gif" alt="Låge 20" data-day="20"></div>
+                <div class="calendar-door"><img src="games/julekalender/21lukket.gif" alt="Låge 21" data-day="21"></div>
+                <div class="calendar-door"><img src="games/julekalender/22lukket.gif" alt="Låge 22" data-day="22"></div>
+                <div class="calendar-door"><img src="games/julekalender/23lukket.gif" alt="Låge 23" data-day="23"></div>
+                <div class="calendar-door"><img src="games/julekalender/24lukket.gif" alt="Låge 24" data-day="24"></div>
+            </div>
+            <br><br>
+            <center><a href="spil.html">Tilbage til spil</a> | <a href="index.html">Forside</a></center>
+        </div>
+    </main>
+    <script>
+        document.querySelectorAll('.calendar-door').forEach(door => {
+            door.addEventListener('click', () => {
+                const img = door.querySelector('img');
+                const day = img.getAttribute('data-day');
+                const isOpen = img.src.includes('aaben');
+                
+                if (!isOpen) {
+                    img.src = `games/julekalender/${day}aaben.gif`;
+                    // Show the picture in a lightbox-style overlay
+                    const overlay = document.createElement('div');
+                    overlay.className = 'lightbox active';
+                    overlay.innerHTML = `
+                        <span class="lightbox-close" onclick="this.parentElement.remove()">&times;</span>
+                        <div class="lightbox-content">
+                            <img src="games/julekalender/pic${day}.jpg" alt="Dag ${day}">
+                        </div>
+                    `;
+                    overlay.addEventListener('click', (e) => {
+                        if (e.target === overlay) overlay.remove();
+                    });
+                    document.body.appendChild(overlay);
+                }
+            });
+        });
+    </script>
+
+<script>
+document.querySelectorAll('.nav-menu').forEach(function(menu) {
+    menu.querySelector('.nav-icon').addEventListener('click', function(e) {
+        e.stopPropagation();
+        var wasOpen = menu.classList.contains('open');
+        document.querySelectorAll('.nav-menu.open').forEach(function(m) { m.classList.remove('open'); });
+        if (!wasOpen) menu.classList.add('open');
+    });
+});
+document.addEventListener('click', function() {
+    document.querySelectorAll('.nav-menu.open').forEach(function(m) { m.classList.remove('open'); });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,398 @@
+/* Orson.dk - Modern CSS while keeping the original charm */
+
+:root {
+    --bg-dark: #213139;
+    --bg-header: #425560;
+    --accent-green: #728f72;
+    --text-light: #F2F4F6;
+    --text-white: #ffffff;
+    --link-hover-bg: #ffffff;
+    --link-hover-text: #000000;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Verdana, Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    color: var(--text-light);
+    background-color: var(--bg-dark);
+    line-height: 1.6;
+}
+
+/* Header and Navigation */
+header {
+    background-color: var(--bg-header);
+    border-bottom: 2px solid var(--accent-green);
+    padding: 20px 0;
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    text-align: center;
+    flex: 1;
+}
+
+.logo img {
+    max-width: 90px;
+    height: auto;
+}
+
+/* Navigation Menu */
+nav {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.nav-menu {
+    position: relative;
+    display: inline-block;
+}
+
+.nav-icon {
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    display: block;
+}
+
+.nav-label {
+    display: none;
+}
+
+.dropdown {
+    display: none;
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--bg-header);
+    border: 2px solid var(--accent-green);
+    min-width: 150px;
+    z-index: 1000;
+    padding: 4px 8px 8px;
+}
+
+/* Invisible hover bridge between icon and dropdown */
+.dropdown::before {
+    content: '';
+    position: absolute;
+    top: -30px;
+    left: -20px;
+    right: -20px;
+    height: 35px;
+}
+
+/* Show on hover OR click (JS adds .open) */
+.nav-menu:hover .dropdown,
+.nav-menu.open .dropdown {
+    display: block;
+}
+
+.dropdown-title {
+    display: block;
+    font-size: 11px;
+    color: var(--accent-green);
+    padding: 4px 12px 6px;
+    border-bottom: 1px solid var(--accent-green);
+    margin-bottom: 4px;
+    text-transform: lowercase;
+}
+
+.dropdown a {
+    display: block;
+    padding: 6px 12px;
+    text-decoration: none;
+    color: var(--text-light);
+    font-size: 12px;
+    white-space: nowrap;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.dropdown a:hover {
+    background-color: var(--link-hover-bg);
+    color: var(--link-hover-text);
+}
+
+.nav-preview {
+    display: none;
+}
+
+/* Main Content */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.content-box {
+    background: url('../images/potebg.gif') repeat;
+    padding: 40px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+h1 {
+    font-size: 24px;
+    text-align: center;
+    margin-bottom: 20px;
+    color: var(--text-white);
+}
+
+h2 {
+    font-size: 18px;
+    margin: 20px 0 10px;
+    color: var(--text-white);
+}
+
+p {
+    margin-bottom: 15px;
+}
+
+a {
+    color: var(--text-light);
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+a:hover {
+    background-color: var(--link-hover-bg);
+    color: var(--link-hover-text);
+    padding: 2px 4px;
+}
+
+/* Tables */
+table {
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+td {
+    padding: 5px 10px;
+}
+
+/* Image Gallery */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.gallery-item {
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+    border: 2px solid var(--accent-green);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.3s;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.05);
+}
+
+/* Lightbox */
+.lightbox {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+}
+
+.lightbox.active {
+    display: flex;
+}
+
+.lightbox-content {
+    max-width: 90%;
+    max-height: 90%;
+    position: relative;
+}
+
+.lightbox-content img {
+    max-width: 100%;
+    max-height: 90vh;
+    display: block;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    font-size: 40px;
+    color: white;
+    cursor: pointer;
+    z-index: 2001;
+}
+
+.lightbox-nav {
+    position: absolute;
+    top: 50%;
+    font-size: 40px;
+    color: white;
+    cursor: pointer;
+    padding: 20px;
+    user-select: none;
+}
+
+.lightbox-prev {
+    left: 20px;
+}
+
+.lightbox-next {
+    right: 20px;
+}
+
+/* Forms */
+input[type="text"],
+input[type="email"],
+textarea {
+    font-family: Verdana, Arial, Helvetica, sans-serif;
+    font-size: 10pt;
+    color: var(--text-white);
+    background-color: var(--accent-green);
+    border: none;
+    padding: 8px;
+    width: 100%;
+    max-width: 400px;
+}
+
+input[type="submit"],
+button {
+    font-family: Verdana, Arial, Helvetica, sans-serif;
+    font-size: 10pt;
+    color: var(--text-white);
+    background-color: var(--accent-green);
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+input[type="submit"]:hover,
+button:hover {
+    background-color: #8fa89f;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 40px 20px;
+    font-size: 11px;
+    color: var(--text-light);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .header-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    nav {
+        justify-content: center;
+    }
+    
+    .content-box {
+        padding: 20px;
+    }
+    
+    .gallery {
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+        gap: 10px;
+    }
+}
+
+/* Preserve original charm - paw background */
+.paw-bg {
+    background: url('../images/potebg.gif') repeat;
+}
+
+/* Christmas calendar specific */
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+    max-width: 600px;
+    margin: 20px auto;
+}
+
+.calendar-door {
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.calendar-door:hover {
+    transform: scale(1.05);
+}
+
+.calendar-door img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Game container */
+.game-container {
+    max-width: 800px;
+    margin: 20px auto;
+    text-align: center;
+}
+
+/* Dress-up game */
+.dress-up-container {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    margin: 20px auto;
+}
+
+.dress-up-base {
+    width: 100%;
+    position: relative;
+}
+
+.dress-up-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.dress-up-item {
+    cursor: move;
+    border: 2px solid var(--accent-green);
+    padding: 5px;
+    background-color: var(--bg-header);
+}
+
+.dress-up-item img {
+    width: 100%;
+    height: auto;
+}

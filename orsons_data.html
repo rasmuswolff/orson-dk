@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orsons data - Orson.dk</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <nav>
+                <div class="nav-menu">
+                    <img src="images/bullet_nav.gif" alt="Info" title="Info" class="nav-icon">
+                    <div class="dropdown">
+                        <span class="dropdown-title">info</span>
+                        <a href="orsons_data.html">Orsons data</a>
+                    </div>
+                </div>
+                <div class="nav-menu">
+                    <img src="images/bullet_nav.gif" alt="Galleri" title="Galleri" class="nav-icon">
+                    <div class="dropdown">
+                        <span class="dropdown-title">galleri</span>
+                        <a href="orson_billeder.html">Orson billeder</a>
+                        <a href="orsons_venner.html">Orsons venner</a>
+                        <a href="video.html">Video</a>
+                    </div>
+                </div>
+                <div class="nav-menu">
+                    <img src="images/bullet_nav.gif" alt="Interaktivt" title="Interaktivt" class="nav-icon">
+                    <div class="dropdown">
+                        <span class="dropdown-title">interaktivt</span>
+                        <a href="tricks.html">Tricks</a>
+                        <a href="spil.html">Spil</a>
+                        <a href="skriv_til_o.html">Skriv til O</a>
+                        <a href="mailingliste.html">Mailingliste</a>
+                    </div>
+                </div>
+            </nav>
+            
+            <div class="logo">
+                <a href="index.html"><img src="images/orson_logo.gif" alt="Orson" width="90" height="79"></a>
+            </div>
+            
+            <div style="width: 100px;"></div>
+        </div>
+    </header>
+
+    <main>
+        <div class="content-box paw-bg">
+            <h1>Orsons data</h1>
+            
+            <p>
+                Orson blev født hos Dorthe i Vejleby torsdag den 27. maj 1999 som nummer 4 ud af et kuld på 7 hvalpe. 
+                Han har to brødre (en gul og en sort) og fire søstre (to sorte og to gule). Orson blev født ca. kl. 04:10.
+            </p>
+            
+            <p>
+                <strong>Mor:</strong> Ina (gul labrador blanding)<br>
+                <strong>Far:</strong> Dundee (sort labrador)<br>
+                <strong>Mormor:</strong> Lady (ukendt herkomst)<br>
+                <strong>Morfar:</strong> Hugo (labrador)
+            </p>
+            
+            <h2>Vægtskema</h2>
+            
+            <table>
+                <tr><td>Ved fødsel:</td><td>0,550 kg</td></tr>
+                <tr><td>1 uge:</td><td>0,840 kg</td></tr>
+                <tr><td>2 uger:</td><td>1,455 kg</td></tr>
+                <tr><td>3 uger:</td><td>2,125 kg</td></tr>
+                <tr><td>4 uger:</td><td>2,805 kg</td></tr>
+                <tr><td>5 uger:</td><td>2,890 kg</td></tr>
+                <tr><td>6 uger:</td><td>4,675 kg</td></tr>
+                <tr><td>7 uger:</td><td>5,730 kg</td></tr>
+                <tr><td>8 uger:</td><td>6,200 kg</td></tr>
+                <tr><td>9 uger:</td><td>7,000 kg</td></tr>
+                <tr><td>10 uger:</td><td>7,800 kg</td></tr>
+                <tr><td>11 uger:</td><td>8,200 kg</td></tr>
+                <tr><td>12 uger:</td><td>10,200 kg</td></tr>
+                <tr><td>14 uger:</td><td>12,600 kg</td></tr>
+                <tr><td>18 uger:</td><td>14,800 kg</td></tr>
+                <tr><td>21 uger:</td><td>17,600 kg</td></tr>
+            </table>
+            
+            <p>
+                Bemærk at der er en vis usikkerhed omkring Orsons vægt fra 9-11 uge pga defekt vægt.
+            </p>
+            
+            <p>
+                <strong>Chipnr.:</strong> 208206000001916<br><br>
+                <strong>Hundenr.:</strong> P24957 i Dansk Hunderegister<br><br>
+                <strong>Favoritmad:</strong> Tørfoder, Doctor Hill's Prescription Diet R/d - Large breed puppy. 
+                Tidligere favoritter: Eukanuba Puppy, Royal Dog 2-12 months m.v.<br><br>
+                <strong>Dyrlæge:</strong> Hospital for Mindre Husdyr (KVL) / Charlotte Reinhard 
+                (Dyreklinikken Ryesgade 100 kan ikke anbefales)<br><br>
+                <strong>Ormekur:</strong> Droncit mod bændelorm samt 1. dose Panacur (spoleorm)<br><br>
+                <strong>Vaccinationer:</strong> Efter 12. uge: Duramune 6 (hundesyge, leverbetændelse, 
+                parvovirusinfektion, parainfluenza og leptospirose)<br><br>
+                <strong>Loppekur:</strong> Frontline Pour-on Vet, 1. dose 7/9/99, 2. dose 19/10/99
+            </p>
+            
+            <br>
+            <center><a href="index.html">Tilbage til forsiden</a></center>
+        </div>
+    </main>
+
+    <script src="js/main.js"></script>
+
+<script>
+document.querySelectorAll('.nav-menu').forEach(function(menu) {
+    menu.querySelector('.nav-icon').addEventListener('click', function(e) {
+        e.stopPropagation();
+        var wasOpen = menu.classList.contains('open');
+        document.querySelectorAll('.nav-menu.open').forEach(function(m) { m.classList.remove('open'); });
+        if (!wasOpen) menu.classList.add('open');
+    });
+});
+document.addEventListener('click', function() {
+    document.querySelectorAll('.nav-menu.open').forEach(function(m) { m.classList.remove('open'); });
+});
+</script>
+</body>
+</html>

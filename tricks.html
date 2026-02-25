@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orsons Tricks - Orson.dk</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <nav>
+                <div class="nav-menu">
+                    <img src="images/bullet_nav.gif" alt="Info" title="Info" class="nav-icon">
+                    <div class="dropdown">
+                        <span class="dropdown-title">info</span>
+                        <a href="orsons_data.html">Orsons data</a>
+                    </div>
+                </div>
+                <div class="nav-menu">
+                    <img src="images/bullet_nav.gif" alt="Galleri" title="Galleri" class="nav-icon">
+                    <div class="dropdown">
+                        <span class="dropdown-title">galleri</span>
+                        <a href="orson_billeder.html">Orson billeder</a>
+                        <a href="orsons_venner.html">Orsons venner</a>
+                        <a href="video.html">Video</a>
+                    </div>
+                </div>
+                <div class="nav-menu">
+                    <img src="images/bullet_nav.gif" alt="Interaktivt" title="Interaktivt" class="nav-icon">
+                    <div class="dropdown">
+                        <span class="dropdown-title">interaktivt</span>
+                        <a href="tricks.html">Tricks</a>
+                        <a href="spil.html">Spil</a>
+                        <a href="skriv_til_o.html">Skriv til O</a>
+                        <a href="mailingliste.html">Mailingliste</a>
+                    </div>
+                </div>
+            </nav>
+            
+            <div class="logo">
+                <a href="index.html"><img src="images/orson_logo.gif" alt="Orson" width="90" height="79"></a>
+            </div>
+            
+            <div style="width: 100px;"></div>
+        </div>
+    </header>
+
+    <main>
+        <div class="content-box paw-bg">
+            <h1>Orsons Tricks</h1>
+            
+            <p>
+                Du har her mulighed for aktivt at være med til at forme Orson og hans hjemmeside!
+            </p>
+            
+            <p>
+                Tænk over, hvilket trick eller kunst, som du gerne vil se Orson udføre i nærmeste fremtid, 
+                og send dit ønske (gerne med begrundelse) på <a href="skriv_til_o.html">mail til Orson</a>. 
+                Orson vil så løbende vurdere alle indkomne forslag og udvælge ét til indøvning.
+            </p>
+            
+            <p>
+                Til overbevisning af eventuelle tvivlere, vil der i videst mulige udstrækning blive optaget 
+                en video af Orson, der udfører månedens trick, her til hjemmesiden.
+            </p>
+            
+            <h2>Indtil nu har Orson lært 7 tricks - <a href="video.html"><strong>se dem på video</strong></a>:</h2>
+            
+            <ul style="list-style-position: inside; margin: 20px 0;">
+                <li>"sit"</li>
+                <li>"dæk"</li>
+                <li>at vente pænt foran madskålen indtil der bliver sagt "værs'go"</li>
+                <li>at hente snoren</li>
+                <li>at "gi' fem"/high five!</li>
+                <li>at hente sin madskål når man siger "madskål!"</li>
+                <li>det er en tysker!</li>
+            </ul>
+            
+            <br><br>
+            <center><a href="index.html">Tilbage til forsiden</a></center>
+        </div>
+    </main>
+
+    <script src="js/main.js"></script>
+
+<script>
+document.querySelectorAll('.nav-menu').forEach(function(menu) {
+    menu.querySelector('.nav-icon').addEventListener('click', function(e) {
+        e.stopPropagation();
+        var wasOpen = menu.classList.contains('open');
+        document.querySelectorAll('.nav-menu.open').forEach(function(m) { m.classList.remove('open'); });
+        if (!wasOpen) menu.classList.add('open');
+    });
+});
+document.addEventListener('click', function() {
+    document.querySelectorAll('.nav-menu.open').forEach(function(m) { m.classList.remove('open'); });
+});
+</script>
+</body>
+</html>

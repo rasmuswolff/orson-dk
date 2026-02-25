@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orsons Yndlingsspil - Orson.dk</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <nav>
+                <div class="nav-menu">
+                    <img src="images/bullet_nav.gif" alt="Info" title="Info" class="nav-icon">
+                    <div class="dropdown">
+                        <span class="dropdown-title">info</span>
+                        <a href="orsons_data.html">Orsons data</a>
+                    </div>
+                </div>
+                <div class="nav-menu">
+                    <img src="images/bullet_nav.gif" alt="Galleri" title="Galleri" class="nav-icon">
+                    <div class="dropdown">
+                        <span class="dropdown-title">galleri</span>
+                        <a href="orson_billeder.html">Orson billeder</a>
+                        <a href="orsons_venner.html">Orsons venner</a>
+                        <a href="video.html">Video</a>
+                    </div>
+                </div>
+                <div class="nav-menu">
+                    <img src="images/bullet_nav.gif" alt="Interaktivt" title="Interaktivt" class="nav-icon">
+                    <div class="dropdown">
+                        <span class="dropdown-title">interaktivt</span>
+                        <a href="tricks.html">Tricks</a>
+                        <a href="spil.html">Spil</a>
+                        <a href="skriv_til_o.html">Skriv til O</a>
+                        <a href="mailingliste.html">Mailingliste</a>
+                    </div>
+                </div>
+            </nav>
+            
+            <div class="logo">
+                <a href="index.html"><img src="images/orson_logo.gif" alt="Orson" width="90" height="79"></a>
+            </div>
+            
+            <div style="width: 100px;"></div>
+        </div>
+    </header>
+
+    <main>
+        <div class="content-box paw-bg">
+            <h1>Orsons Yndlingsspil</h1>
+            
+            <p>
+                Her kan du prøve Orsons yndlingsspil. Nogle af spillene er fra den oprindelige side og virker stadig!
+            </p>
+            
+            <h2>Tilgængelige spil:</h2>
+            
+            <ul style="list-style-position: inside; margin: 20px 0;">
+                <li style="margin: 15px 0;">
+                    <a href="games/match/game.html" target="_blank">Memory</a> (Vend Orson)
+                </li>
+                <li style="margin: 15px 0;">
+                    <a href="paaklaed.html">Orson som påklædningsdukke</a> (Klæd Orson ud!)
+                </li>
+                <li style="margin: 15px 0;">
+                    <a href="games/kast/kast.html" target="_blank">Katapult</a> (Flyvende Orson)
+                </li>
+                <li style="margin: 15px 0;">
+                    <a href="games/tetris/tetris.html" target="_blank">Tetris!</a> (Klassisk Tetris)
+                </li>
+                <li style="margin: 15px 0;">
+                    <a href="julekalender.html">Julekalender</a> (Åbn alle lågerne)
+                </li>
+            </ul>
+            
+                <li style="margin: 15px 0;">
+                    <a href="games/pong/pong.html" target="_blank">Ping Pong Orson</a> (1 eller 2 spillere)
+                </li>
+            
+            <br><br>
+            <center><a href="index.html">Tilbage til forsiden</a></center>
+        </div>
+    </main>
+
+    <script src="js/main.js"></script>
+
+<script>
+document.querySelectorAll('.nav-menu').forEach(function(menu) {
+    menu.querySelector('.nav-icon').addEventListener('click', function(e) {
+        e.stopPropagation();
+        var wasOpen = menu.classList.contains('open');
+        document.querySelectorAll('.nav-menu.open').forEach(function(m) { m.classList.remove('open'); });
+        if (!wasOpen) menu.classList.add('open');
+    });
+});
+document.addEventListener('click', function() {
+    document.querySelectorAll('.nav-menu.open').forEach(function(m) { m.classList.remove('open'); });
+});
+</script>
+</body>
+</html>

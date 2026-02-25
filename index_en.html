@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Orson's homepage - a dog on the net">
+    <meta name="keywords" content="dog, labrador, orson, golden, yellow, rasmus, wolff, mette, strand, denmark">
+    <meta name="author" content="Rasmus Wolff">
+    <title>Orson.dk - a dog on the net...</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="home-page">
+    <header>
+        <div class="header-container">
+            <nav>
+                <div class="nav-menu">
+                    <img src="images/bullet_nav.gif" alt="Info" title="Info" class="nav-icon">
+                    <div class="dropdown">
+                        <span class="dropdown-title">info</span>
+                        <a href="orsons_data.html">Orson's data</a>
+                    </div>
+                </div>
+                <div class="nav-menu">
+                    <img src="images/bullet_nav.gif" alt="Gallery" title="Gallery" class="nav-icon">
+                    <div class="dropdown">
+                        <span class="dropdown-title">gallery</span>
+                        <a href="orson_billeder.html">Orson pictures</a>
+                        <a href="orsons_venner.html">Orson's friends</a>
+                        <a href="video.html">Video</a>
+                    </div>
+                </div>
+                <div class="nav-menu">
+                    <img src="images/bullet_nav.gif" alt="Interactive" title="Interactive" class="nav-icon">
+                    <div class="dropdown">
+                        <span class="dropdown-title">interactive</span>
+                        <a href="tricks.html">Tricks</a>
+                        <a href="spil.html">Games</a>
+                        <a href="skriv_til_o.html">Write to O</a>
+                        <a href="mailingliste.html">Mailing list</a>
+                    </div>
+                </div>
+            </nav>
+            <div class="logo">
+                <a href="index.html"><img src="images/orson_logo.gif" alt="Orson" width="90" height="79"></a>
+            </div>
+            <div style="width: 100px;"></div>
+        </div>
+    </header>
+    <main>
+        <div class="home-content">
+            <div class="welcome-section">
+                <img src="images/orson_logo.gif" alt="Orson" class="welcome-logo">
+                <h1>Welcome to Orson's homepage!</h1>
+                <p>
+                    Hi, my name is Orson and I am a golden labrador from Denmark.<br>
+                    This is my personal homepage where you can see pictures, videos and much more!<br>
+                    <a href="index.html">[ Click here for the Danish version ]</a>
+                </p>
+            </div>
+        </div>
+    </main>
+
+<script>
+document.querySelectorAll('.nav-menu').forEach(function(menu) {
+    menu.querySelector('.nav-icon').addEventListener('click', function(e) {
+        e.stopPropagation();
+        var wasOpen = menu.classList.contains('open');
+        document.querySelectorAll('.nav-menu.open').forEach(function(m) { m.classList.remove('open'); });
+        if (!wasOpen) menu.classList.add('open');
+    });
+});
+document.addEventListener('click', function() {
+    document.querySelectorAll('.nav-menu.open').forEach(function(m) { m.classList.remove('open'); });
+});
+</script>
+</body>
+</html>

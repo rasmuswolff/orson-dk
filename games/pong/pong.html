@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Orson Pong</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+  height: 100%;
+  overflow: hidden;
+  touch-action: none;
+  background: #213139;
+  font-family: monospace;
+  color: #F5EFE3;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+#title {
+  font-size: 28px;
+  letter-spacing: 4px;
+  margin-bottom: 8px;
+  color: #EFD7A9;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+#scores {
+  display: flex;
+  gap: 60px;
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+.score-label { color: #A6917A; font-size: 13px; }
+.score-num { font-size: 28px; color: #EFD7A9; }
+canvas {
+  border: 2px solid #EFD7A9;
+  border-radius: 4px;
+  display: block;
+  background: #1a2a30;
+}
+#info {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #A6917A;
+  text-align: center;
+  line-height: 1.6;
+}
+#start-screen {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(33,49,57,0.95);
+  z-index: 10;
+}
+#start-screen h1 {
+  font-size: 42px;
+  color: #EFD7A9;
+  letter-spacing: 6px;
+  margin-bottom: 20px;
+  text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+}
+#start-screen .dog-art {
+  font-size: 60px;
+  margin-bottom: 20px;
+}
+.btn {
+  padding: 14px 36px;
+  font-size: 18px;
+  font-family: monospace;
+  background: #EFD7A9;
+  color: #213139;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin: 8px;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+.btn:hover { background: #F5EFE3; }
+.btn-secondary {
+  background: transparent;
+  border: 2px solid #EFD7A9;
+  color: #EFD7A9;
+}
+.btn-secondary:hover { background: rgba(239,215,169,0.15); }
+#mode-info {
+  color: #A6917A;
+  font-size: 13px;
+  margin-top: 12px;
+}
+#pause-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(33,49,57,0.8);
+  z-index: 5;
+  font-size: 32px;
+  color: #EFD7A9;
+  letter-spacing: 4px;
+}
+/* Touch controls */
+#touch-controls {
+  display: none;
+  width: 100%;
+  max-width: 600px;
+  margin-top: 8px;
+}
+.touch-row {
+  display: flex;
+  justify-content: space-between;
+}
+.touch-zone {
+  width: 48%;
+  display: flex;
+  gap: 4px;
+}
+.touch-btn {
+  flex: 1;
+  height: 54px;
+  font-size: 22px;
+  border: 2px solid #EFD7A9;
+  background: rgba(239,215,169,0.1);
+  color: #EFD7A9;
+  border-radius: 6px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+.touch-btn:active { background: rgba(239,215,169,0.3); }
+</style>
+</head>
+<body>
+
+<div id="start-screen">
+  <div class="dog-art">🐕</div>
+  <h1>ORSON PONG</h1>
+  <p style="color:#A6917A; margin-bottom: 24px; font-size: 14px;">Den klassiske pong-klon med Orsons twist</p>
+  <button class="btn" onclick="startGame(false)">1 SPILLER</button>
+  <button class="btn btn-secondary" onclick="startGame(true)">2 SPILLERE</button>
+  <div id="mode-info">
+    1 spiller: W/S eller piletaster<br>
+    2 spillere: W/S (venstre) + ↑/↓ (højre)
+  </div>
+</div>
+
+<div id="pause-overlay">PAUSE</div>
+
+<div id="title">ORSON PONG</div>
+<div id="scores">
+  <div style="text-align:center;">
+    <div class="score-label">SPILLER 1</div>
+    <div class="score-num" id="score1">0</div>
+  </div>
+  <div style="text-align:center;">
+    <div class="score-label" id="p2label">COMPUTER</div>
+    <div class="score-num" id="score2">0</div>
+  </div>
+</div>
+<canvas id="game"></canvas>
+<div id="info">
+  Tryk P for pause &middot; Først til 7 vinder<br>
+  <span id="ctrl-info">W/S eller ↑/↓ for at styre</span>
+</div>
+<div id="touch-controls">
+  <div class="touch-row">
+    <div class="touch-zone">
+      <button class="touch-btn" id="t-p1-up">▲</button>
+      <button class="touch-btn" id="t-p1-down">▼</button>
+    </div>
+    <div class="touch-zone">
+      <button class="touch-btn" id="t-p2-up">▲</button>
+      <button class="touch-btn" id="t-p2-down">▼</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const canvas = document.getElementById('game');
+const ctx = canvas.getContext('2d');
+
+// Responsive sizing
+const MAX_W = 600, MAX_H = 400;
+let W, H, scale;
+function resize() {
+  const maxW = Math.min(MAX_W, window.innerWidth - 20);
+  scale = maxW / MAX_W;
+  W = maxW;
+  H = MAX_H * scale;
+  canvas.width = W;
+  canvas.height = H;
+}
+resize();
+window.addEventListener('resize', resize);
+
+// Show touch controls on mobile
+if ('ontouchstart' in window) {
+  document.getElementById('touch-controls').style.display = 'block';
+}
+
+// Game state
+const WINNING_SCORE = 7;
+let twoPlayer = false;
+let paused = false;
+let gameOver = false;
+let gameStarted = false;
+
+// Scaled dimensions
+function s(v) { return v * scale; }
+
+// Paddle
+const PADDLE_W_BASE = 12, PADDLE_H_BASE = 70, PADDLE_SPEED_BASE = 5;
+// Ball
+const BALL_SIZE_BASE = 10;
+let BALL_SPEED_BASE = 4;
+
+let p1 = { y: 0, score: 0, speed: 0 };
+let p2 = { y: 0, score: 0, speed: 0 };
+let ball = { x: 0, y: 0, vx: 0, vy: 0 };
+let aiTarget = 0;
+let aiReaction = 0;
+
+// Paw prints (decorative trail)
+let pawPrints = [];
+
+function resetBall(direction) {
+  ball.x = W / 2;
+  ball.y = H / 2;
+  const angle = (Math.random() * 0.8 - 0.4); // slight angle
+  ball.vx = s(BALL_SPEED_BASE) * direction;
+  ball.vy = s(BALL_SPEED_BASE) * Math.sin(angle);
+  aiReaction = 0;
+}
+
+function resetGame() {
+  p1.y = H / 2 - s(PADDLE_H_BASE) / 2;
+  p2.y = H / 2 - s(PADDLE_H_BASE) / 2;
+  p1.score = 0;
+  p2.score = 0;
+  p1.speed = 0;
+  p2.speed = 0;
+  gameOver = false;
+  pawPrints = [];
+  resetBall(1);
+  updateScores();
+}
+
+function updateScores() {
+  document.getElementById('score1').textContent = p1.score;
+  document.getElementById('score2').textContent = p2.score;
+}
+
+// Keys
+const keys = {};
+document.addEventListener('keydown', e => {
+  keys[e.key] = true;
+  if (e.key === 'p' || e.key === 'P') {
+    if (gameStarted && !gameOver) {
+      paused = !paused;
+      document.getElementById('pause-overlay').style.display = paused ? 'flex' : 'none';
+    }
+  }
+  if (e.key === ' ' && gameOver) {
+    resetGame();
+  }
+});
+document.addEventListener('keyup', e => { keys[e.key] = false; });
+
+// Touch controls
+const touchState = { p1up: false, p1down: false, p2up: false, p2down: false };
+function bindTouch(id, stateKey) {
+  const el = document.getElementById(id);
+  el.addEventListener('touchstart', e => { e.preventDefault(); touchState[stateKey] = true; });
+  el.addEventListener('touchend', e => { e.preventDefault(); touchState[stateKey] = false; });
+  el.addEventListener('mousedown', e => { touchState[stateKey] = true; });
+  el.addEventListener('mouseup', e => { touchState[stateKey] = false; });
+}
+bindTouch('t-p1-up', 'p1up');
+bindTouch('t-p1-down', 'p1down');
+bindTouch('t-p2-up', 'p2up');
+bindTouch('t-p2-down', 'p2down');
+
+// AI
+function updateAI() {
+  aiReaction++;
+  if (aiReaction < 15) return; // slight delay before reacting
+
+  const paddleCenter = p2.y + s(PADDLE_H_BASE) / 2;
+  // Predict where ball will arrive
+  let targetY = ball.y;
+  if (ball.vx > 0) {
+    const timeToArrive = (W - s(PADDLE_W_BASE) - 10 - ball.x) / ball.vx;
+    targetY = ball.y + ball.vy * timeToArrive;
+    // Bounce prediction (simple)
+    while (targetY < 0 || targetY > H) {
+      if (targetY < 0) targetY = -targetY;
+      if (targetY > H) targetY = 2 * H - targetY;
+    }
+  }
+
+  // Add slight imprecision
+  const imprecision = s(15) * (Math.sin(Date.now() / 800) * 0.5);
+  targetY += imprecision;
+
+  const diff = targetY - paddleCenter;
+  const aiSpeed = s(PADDLE_SPEED_BASE) * 0.85; // slightly slower than max
+  if (Math.abs(diff) > s(8)) {
+    p2.y += diff > 0 ? Math.min(aiSpeed, diff) : Math.max(-aiSpeed, diff);
+  }
+}
+
+// Draw paw print
+function drawPaw(x, y, size, alpha) {
+  ctx.globalAlpha = alpha;
+  ctx.fillStyle = '#A6917A';
+  // Main pad
+  ctx.beginPath();
+  ctx.ellipse(x, y, size * 0.6, size * 0.7, 0, 0, Math.PI * 2);
+  ctx.fill();
+  // Toes
+  const toeSize = size * 0.25;
+  const toeY = y - size * 0.7;
+  for (let i = -1.5; i <= 1.5; i++) {
+    ctx.beginPath();
+    ctx.arc(x + i * size * 0.35, toeY + Math.abs(i) * size * 0.15, toeSize, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+}
+
+function draw() {
+  // Background
+  ctx.fillStyle = '#1a2a30';
+  ctx.fillRect(0, 0, W, H);
+
+  // Center line
+  ctx.setLineDash([s(6), s(6)]);
+  ctx.strokeStyle = 'rgba(239,215,169,0.2)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(W / 2, 0);
+  ctx.lineTo(W / 2, H);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Paw prints trail
+  for (let i = pawPrints.length - 1; i >= 0; i--) {
+    const pp = pawPrints[i];
+    pp.life -= 0.008;
+    if (pp.life <= 0) { pawPrints.splice(i, 1); continue; }
+    drawPaw(pp.x, pp.y, s(6), pp.life * 0.3);
+  }
+
+  // Paddles
+  const pw = s(PADDLE_W_BASE), ph = s(PADDLE_H_BASE);
+  // P1 paddle (left)
+  ctx.fillStyle = '#EFD7A9';
+  ctx.shadowColor = 'rgba(239,215,169,0.4)';
+  ctx.shadowBlur = 8;
+  roundRect(ctx, s(10), p1.y, pw, ph, s(4));
+  // P2 paddle (right)
+  ctx.fillStyle = '#F5EFE3';
+  roundRect(ctx, W - s(10) - pw, p2.y, pw, ph, s(4));
+  ctx.shadowBlur = 0;
+
+  // Ball (bone shape - simplified as rounded rect)
+  const bs = s(BALL_SIZE_BASE);
+  ctx.fillStyle = '#F5EFE3';
+  ctx.shadowColor = 'rgba(245,239,227,0.6)';
+  ctx.shadowBlur = 10;
+  ctx.beginPath();
+  ctx.arc(ball.x, ball.y, bs / 2, 0, Math.PI * 2);
+  ctx.fill();
+  // Small inner dot
+  ctx.fillStyle = '#EFD7A9';
+  ctx.beginPath();
+  ctx.arc(ball.x, ball.y, bs / 5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.shadowBlur = 0;
+
+  // Game over text
+  if (gameOver) {
+    ctx.fillStyle = 'rgba(33,49,57,0.8)';
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#EFD7A9';
+    ctx.font = `bold ${s(36)}px monospace`;
+    ctx.textAlign = 'center';
+    const winner = p1.score >= WINNING_SCORE ? 'SPILLER 1' : (twoPlayer ? 'SPILLER 2' : 'COMPUTER');
+    ctx.fillText(winner + ' VINDER!', W / 2, H / 2 - s(15));
+    ctx.font = `${s(16)}px monospace`;
+    ctx.fillStyle = '#A6917A';
+    ctx.fillText('🐕 Woof! Tryk SPACE for nyt spil', W / 2, H / 2 + s(25));
+    ctx.textAlign = 'left';
+  }
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.fill();
+}
+
+function update() {
+  if (paused || gameOver || !gameStarted) return;
+
+  const spd = s(PADDLE_SPEED_BASE);
+  const ph = s(PADDLE_H_BASE);
+  const pw = s(PADDLE_W_BASE);
+  const bs = s(BALL_SIZE_BASE);
+
+  // P1 input
+  if (keys['w'] || keys['W'] || (twoPlayer ? false : keys['ArrowUp']) || touchState.p1up) p1.y -= spd;
+  if (keys['s'] || keys['S'] || (twoPlayer ? false : keys['ArrowDown']) || touchState.p1down) p1.y += spd;
+
+  // P2 input (or AI)
+  if (twoPlayer) {
+    if (keys['ArrowUp'] || touchState.p2up) p2.y -= spd;
+    if (keys['ArrowDown'] || touchState.p2down) p2.y += spd;
+  } else {
+    updateAI();
+  }
+
+  // Clamp paddles
+  p1.y = Math.max(0, Math.min(H - ph, p1.y));
+  p2.y = Math.max(0, Math.min(H - ph, p2.y));
+
+  // Ball movement
+  ball.x += ball.vx;
+  ball.y += ball.vy;
+
+  // Paw print trail
+  if (Math.random() < 0.3) {
+    pawPrints.push({ x: ball.x, y: ball.y, life: 1 });
+    if (pawPrints.length > 40) pawPrints.shift();
+  }
+
+  // Top/bottom bounce
+  if (ball.y - bs/2 <= 0) { ball.y = bs/2; ball.vy = Math.abs(ball.vy); }
+  if (ball.y + bs/2 >= H) { ball.y = H - bs/2; ball.vy = -Math.abs(ball.vy); }
+
+  // Paddle collision - P1 (left)
+  if (ball.vx < 0 &&
+      ball.x - bs/2 <= s(10) + pw &&
+      ball.x - bs/2 >= s(10) &&
+      ball.y >= p1.y && ball.y <= p1.y + ph) {
+    ball.vx = Math.abs(ball.vx) * 1.05;
+    const relHit = (ball.y - (p1.y + ph/2)) / (ph/2);
+    ball.vy = s(BALL_SPEED_BASE) * relHit * 1.2;
+    ball.x = s(10) + pw + bs/2;
+  }
+
+  // Paddle collision - P2 (right)
+  if (ball.vx > 0 &&
+      ball.x + bs/2 >= W - s(10) - pw &&
+      ball.x + bs/2 <= W - s(10) &&
+      ball.y >= p2.y && ball.y <= p2.y + ph) {
+    ball.vx = -Math.abs(ball.vx) * 1.05;
+    const relHit = (ball.y - (p2.y + ph/2)) / (ph/2);
+    ball.vy = s(BALL_SPEED_BASE) * relHit * 1.2;
+    ball.x = W - s(10) - pw - bs/2;
+  }
+
+  // Speed cap
+  const maxSpeed = s(10);
+  if (Math.abs(ball.vx) > maxSpeed) ball.vx = maxSpeed * Math.sign(ball.vx);
+  if (Math.abs(ball.vy) > maxSpeed) ball.vy = maxSpeed * Math.sign(ball.vy);
+
+  // Scoring
+  if (ball.x < -bs) {
+    p2.score++;
+    updateScores();
+    if (p2.score >= WINNING_SCORE) { gameOver = true; } else { resetBall(1); }
+  }
+  if (ball.x > W + bs) {
+    p1.score++;
+    updateScores();
+    if (p1.score >= WINNING_SCORE) { gameOver = true; } else { resetBall(-1); }
+  }
+}
+
+function loop() {
+  update();
+  draw();
+  requestAnimationFrame(loop);
+}
+
+function startGame(isTwoPlayer) {
+  twoPlayer = isTwoPlayer;
+  gameStarted = true;
+  document.getElementById('start-screen').style.display = 'none';
+  document.getElementById('p2label').textContent = twoPlayer ? 'SPILLER 2' : 'COMPUTER';
+  document.getElementById('ctrl-info').textContent = twoPlayer
+    ? 'P1: W/S  &middot;  P2: ↑/↓  &middot;  P: pause'
+    : 'W/S eller ↑/↓  &middot;  P: pause';
+  resetGame();
+}
+
+loop();
+</script>
+</body>
+</html>

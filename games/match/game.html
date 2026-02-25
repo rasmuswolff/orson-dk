@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vend Orson</title>
+<style>
+body {
+    background-color: #213139;
+    color: white;
+    font-family: Verdana, Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    margin: 0;
+    padding: 20px;
+}
+.game-wrapper {
+    max-width: 700px;
+    margin: 0 auto;
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+.sidebar {
+    flex: 0 0 180px;
+}
+.sidebar h1 {
+    font-size: 18pt;
+    margin: 0 0 10px;
+}
+.sidebar p {
+    font-size: 11pt;
+    line-height: 1.5;
+    margin: 0 0 10px;
+}
+#scoreboard {
+    font-size: 16px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+#message {
+    background-color: #425560;
+    padding: 8px 12px;
+    margin: 10px 0;
+    min-height: 30px;
+    font-size: 11pt;
+}
+.board {
+    display: grid;
+    grid-template-columns: repeat(4, 75px);
+    gap: 5px;
+}
+.card {
+    width: 75px;
+    height: 75px;
+    cursor: pointer;
+    border: none;
+    padding: 0;
+    background: none;
+}
+.card img {
+    width: 75px;
+    height: 75px;
+    display: block;
+}
+button.action-btn {
+    font-family: Verdana, Arial, Helvetica, sans-serif;
+    font-size: 10pt;
+    color: white;
+    background-color: #425560;
+    border: 1px solid #728f72;
+    padding: 8px 16px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+button.action-btn:hover {
+    background-color: #728f72;
+}
+#win-overlay {
+    display: none;
+    background-color: #425560;
+    padding: 15px;
+    margin-top: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+</style>
+</head>
+<body>
+
+<div class="game-wrapper">
+    <div class="sidebar">
+        <h1>Vend Orson</h1>
+        <p>
+            For at spille, skal du vende brikkerne til h&oslash;jre.
+            N&aring;r du finder to ens billeder vinder du runden.
+            Spillet er forbi n&aring;r alle brikker er matchede.
+        </p>
+        <p>
+            Du starter med 250 point. Hver gang du taber en runde, mister du 20 point.
+            Din score er det der er tilbage n&aring;r alle billeder er blevet matchet.
+        </p>
+        <div id="scoreboard">Score: 250</div>
+        <div id="message">&nbsp;</div>
+        <button class="action-btn" onclick="window.history.back()">Tilbage</button>
+    </div>
+    <div>
+        <div class="board" id="board"></div>
+        <div id="win-overlay"></div>
+    </div>
+</div>
+
+<script>
+(function() {
+    var NUM_PAIRS = 8;
+    var TOTAL_CARDS = NUM_PAIRS * 2;
+    var score = 250;
+    var matchesFound = 0;
+    var firstCard = null;
+    var secondCard = null;
+    var lockBoard = false;
+
+    // Thumbnail images (relative to this file)
+    var thumbs = [];
+    for (var i = 1; i <= NUM_PAIRS; i++) {
+        thumbs.push('../../photos/0-3mdr/thumbs/th_' + i + '.jpg');
+    }
+
+    var faceDown = 'game2.jpg';
+    var faceMatched = 'game1.jpg';
+
+    // Shuffle array (Fisher-Yates)
+    function shuffle(arr) {
+        for (var i = arr.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+        }
+        return arr;
+    }
+
+    // Build card deck: each image appears twice
+    function buildDeck() {
+        var deck = [];
+        for (var i = 0; i < NUM_PAIRS; i++) {
+            deck.push(i);
+            deck.push(i);
+        }
+        return shuffle(deck);
+    }
+
+    var deck = buildDeck();
+    var board = document.getElementById('board');
+    var msg = document.getElementById('message');
+    var scoreEl = document.getElementById('scoreboard');
+    var winEl = document.getElementById('win-overlay');
+
+    // Create card elements
+    for (var c = 0; c < TOTAL_CARDS; c++) {
+        var div = document.createElement('div');
+        div.className = 'card';
+        div.setAttribute('data-index', c);
+        div.setAttribute('data-pair', deck[c]);
+        var img = document.createElement('img');
+        img.src = faceDown;
+        img.alt = 'Brik';
+        div.appendChild(img);
+        div.addEventListener('click', onCardClick);
+        board.appendChild(div);
+    }
+
+    function onCardClick() {
+        if (lockBoard) return;
+        var card = this;
+        var img = card.querySelector('img');
+
+        // Ignore matched or already flipped cards
+        if (img.src.indexOf(faceMatched) !== -1) return;
+        if (img.src.indexOf(faceDown) === -1) return;
+        if (card === firstCard) return;
+
+        // Flip card face up
+        var pairIdx = parseInt(card.getAttribute('data-pair'));
+        img.src = thumbs[pairIdx];
+
+        if (!firstCard) {
+            firstCard = card;
+            msg.textContent = '\u00a0';
+            return;
+        }
+
+        secondCard = card;
+        lockBoard = true;
+
+        // Check match
+        var pair1 = firstCard.getAttribute('data-pair');
+        var pair2 = secondCard.getAttribute('data-pair');
+
+        if (pair1 === pair2) {
+            // Match found
+            msg.textContent = 'Du fandt to ens! Hyråh!';
+            matchesFound++;
+            setTimeout(function() {
+                firstCard.querySelector('img').src = faceMatched;
+                secondCard.querySelector('img').src = faceMatched;
+                firstCard = null;
+                secondCard = null;
+                lockBoard = false;
+                if (matchesFound >= NUM_PAIRS) {
+                    endGame();
+                }
+            }, 600);
+        } else {
+            // No match
+            score -= 20;
+            scoreEl.textContent = 'Score: ' + score;
+            msg.textContent = 'Nej - IKKE ens!';
+            setTimeout(function() {
+                firstCard.querySelector('img').src = faceDown;
+                secondCard.querySelector('img').src = faceDown;
+                firstCard = null;
+                secondCard = null;
+                lockBoard = false;
+            }, 800);
+        }
+    }
+
+    function endGame() {
+        if (score > 0) {
+            winEl.innerHTML = 'Tillykke, du er f\u00e6rdig med spillet, og du har stadig ' + score + ' point tilbage!<br><br>' +
+                '<button class="action-btn" onclick="location.reload()">Nyt spil</button>';
+        } else {
+            winEl.innerHTML = 'Tillykke, du blev f\u00e6rdig med spillet. Men du har tabt alle dine point... surt hva\'? Pr\u00f8v igen!<br><br>' +
+                '<button class="action-btn" onclick="location.reload()">Nyt spil</button>';
+        }
+        winEl.style.display = 'block';
+    }
+})();
+</script>
+
+</body>
+</html>

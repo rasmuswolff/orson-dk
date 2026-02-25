@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klæd Orson på! - Orson.dk</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .dress-up-canvas {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin: 20px auto;
+            background-color: rgba(66, 85, 96, 0.3);
+            min-height: 400px;
+            border: 2px solid var(--accent-green);
+            padding: 20px;
+        }
+        
+        .orson-base {
+            display: block;
+            margin: 0 auto;
+            max-width: 320px;
+        }
+        
+        .dress-up-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 10px;
+            margin: 20px auto;
+            max-width: 600px;
+        }
+        
+        .dress-item {
+            cursor: grab;
+            padding: 5px;
+            background-color: rgba(66, 85, 96, 0.5);
+            border: 2px solid var(--accent-green);
+            text-align: center;
+            transition: transform 0.2s;
+        }
+        
+        .dress-item:hover {
+            transform: scale(1.05);
+        }
+        
+        .dress-item:active {
+            cursor: grabbing;
+        }
+        
+        .dress-item img {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        .placed-item {
+            position: absolute;
+            cursor: move;
+            z-index: 10;
+        }
+        
+        .reset-btn {
+            display: block;
+            margin: 20px auto;
+            padding: 10px 30px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <nav>
+                <div class="nav-menu">
+                    <img src="images/bullet_nav.gif" alt="Info" title="Info" class="nav-icon">
+                    <div class="dropdown">
+                        <span class="dropdown-title">info</span>
+                        <a href="orsons_data.html">Orsons data</a>
+                    </div>
+                </div>
+                <div class="nav-menu">
+                    <img src="images/bullet_nav.gif" alt="Galleri" title="Galleri" class="nav-icon">
+                    <div class="dropdown">
+                        <span class="dropdown-title">galleri</span>
+                        <a href="orson_billeder.html">Orson billeder</a>
+                        <a href="orsons_venner.html">Orsons venner</a>
+                        <a href="video.html">Video</a>
+                    </div>
+                </div>
+                <div class="nav-menu">
+                    <img src="images/bullet_nav.gif" alt="Interaktivt" title="Interaktivt" class="nav-icon">
+                    <div class="dropdown">
+                        <span class="dropdown-title">interaktivt</span>
+                        <a href="tricks.html">Tricks</a>
+                        <a href="spil.html">Spil</a>
+                        <a href="skriv_til_o.html">Skriv til O</a>
+                        <a href="mailingliste.html">Mailingliste</a>
+                    </div>
+                </div>
+            </nav>
+            
+            <div class="logo">
+                <a href="index.html"><img src="images/orson_logo.gif" alt="Orson" width="90" height="79"></a>
+            </div>
+            
+            <div style="width: 100px;"></div>
+        </div>
+    </header>
+
+    <main>
+        <div class="content-box paw-bg">
+            <h1>Klæd Orson på!</h1>
+            
+            <p>
+                Du har her mulighed for at give Orson hat på! Træk kostumedelene op på Orson. 
+                Du kan også flytte dem rundt når de er placeret.
+            </p>
+            
+            <button class="reset-btn" onclick="resetCanvas()">Ryd tavlen</button>
+            
+            <div class="dress-up-canvas" id="canvas">
+                <img src="games/paaklaed/orson.gif" class="orson-base" alt="Orson">
+            </div>
+            
+            <h2 style="text-align: center;">Træk kostumerne hernedefra:</h2>
+            
+            <div class="dress-up-items">
+                <div class="dress-item" draggable="true"><img src="games/paaklaed/hat.gif" alt="Hat"></div>
+                <div class="dress-item" draggable="true"><img src="games/paaklaed/hat2.gif" alt="Hat 2"></div>
+                <div class="dress-item" draggable="true"><img src="games/paaklaed/darthorson.gif" alt="Darth Orson"></div>
+                <div class="dress-item" draggable="true"><img src="games/paaklaed/halsbaand.gif" alt="Halsbånd"></div>
+                <div class="dress-item" draggable="true"><img src="games/paaklaed/latexpuddel.gif" alt="Latex puddel"></div>
+                <div class="dress-item" draggable="true"><img src="games/paaklaed/robe.gif" alt="Kappe"></div>
+                <div class="dress-item" draggable="true"><img src="games/paaklaed/solbriller.gif" alt="Solbriller"></div>
+                <div class="dress-item" draggable="true"><img src="games/paaklaed/dykkermaske.gif" alt="Dykkermaske"></div>
+                <div class="dress-item" draggable="true"><img src="games/paaklaed/pibe.gif" alt="Pibe"></div>
+                <div class="dress-item" draggable="true"><img src="games/paaklaed/svoemmefoedder.gif" alt="Svømmefødder"></div>
+                <div class="dress-item" draggable="true"><img src="games/paaklaed/puddeldaekke.gif" alt="Puddeldække"></div>
+                <div class="dress-item" draggable="true"><img src="games/paaklaed/poodlestrapon1.gif" alt="Puddel 1"></div>
+                <div class="dress-item" draggable="true"><img src="games/paaklaed/poodlestrapon2.gif" alt="Puddel 2"></div>
+                <div class="dress-item" draggable="true"><img src="games/paaklaed/poodlestrapon3.gif" alt="Puddel 3"></div>
+                <div class="dress-item" draggable="true"><img src="games/paaklaed/poodlestrapon4.gif" alt="Puddel 4"></div>
+                <div class="dress-item" draggable="true"><img src="games/paaklaed/poodlestrapon5.gif" alt="Puddel 5"></div>
+                <div class="dress-item" draggable="true"><img src="games/paaklaed/poodlestrapon6.gif" alt="Puddel 6"></div>
+                <div class="dress-item" draggable="true"><img src="games/paaklaed/kappe.gif" alt="Troldmandskappe"></div>
+                <div class="dress-item" draggable="true"><img src="games/paaklaed/tryllehat.gif" alt="Tryllehat"></div>
+            </div>
+            
+            <p style="margin-top: 30px;">
+                <strong>Bidrag:</strong><br>
+                <em>Tor:</em> Vikinghjælm, Astronauthjælm<br>
+                <em>Peter og Vibeke:</em> DarthOrson, Halsbånd, Latexdække, Solbriller, Dykkermaske, 
+                Dykkerdragt, Pibe, et Puddeldække samt diverse puddel strap-on's<br>
+                <em>Ripley:</em> Troldmandskappe og tryllehat
+            </p>
+            
+            <br><br>
+            <center><a href="spil.html">Tilbage til spil</a> | <a href="index.html">Forside</a></center>
+        </div>
+    </main>
+
+    <script>
+        // Dress-up game functionality
+        const canvas = document.getElementById('canvas');
+        let draggedElement = null;
+        
+        // Handle drag start from items palette
+        document.querySelectorAll('.dress-item').forEach(item => {
+            item.addEventListener('dragstart', (e) => {
+                draggedElement = e.target.closest('.dress-item').querySelector('img').cloneNode(true);
+                e.dataTransfer.effectAllowed = 'copy';
+            });
+        });
+        
+        // Handle drop on canvas
+        canvas.addEventListener('dragover', (e) => {
+            e.preventDefault();
+        });
+        
+        canvas.addEventListener('drop', (e) => {
+            e.preventDefault();
+            if (draggedElement) {
+                const placed = document.createElement('div');
+                placed.className = 'placed-item';
+                placed.appendChild(draggedElement.cloneNode(true));
+                
+                const rect = canvas.getBoundingClientRect();
+                placed.style.left = (e.clientX - rect.left - 25) + 'px';
+                placed.style.top = (e.clientY - rect.top - 25) + 'px';
+                
+                // Make it draggable within canvas
+                makeDraggable(placed);
+                
+                canvas.appendChild(placed);
+                draggedElement = null;
+            }
+        });
+        
+        function makeDraggable(element) {
+            let isDragging = false;
+            let currentX;
+            let currentY;
+            let initialX;
+            let initialY;
+            
+            element.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                initialX = e.clientX - element.offsetLeft;
+                initialY = e.clientY - element.offsetTop;
+            });
+            
+            document.addEventListener('mousemove', (e) => {
+                if (isDragging && element.parentNode === canvas) {
+                    e.preventDefault();
+                    currentX = e.clientX - initialX;
+                    currentY = e.clientY - initialY;
+                    element.style.left = currentX + 'px';
+                    element.style.top = currentY + 'px';
+                }
+            });
+            
+            document.addEventListener('mouseup', () => {
+                isDragging = false;
+            });
+            
+            // Double-click to remove
+            element.addEventListener('dblclick', () => {
+                element.remove();
+            });
+        }
+        
+        function resetCanvas() {
+            document.querySelectorAll('.placed-item').forEach(item => item.remove());
+        }
+    </script>
+
+<script>
+document.querySelectorAll('.nav-menu').forEach(function(menu) {
+    menu.querySelector('.nav-icon').addEventListener('click', function(e) {
+        e.stopPropagation();
+        var wasOpen = menu.classList.contains('open');
+        document.querySelectorAll('.nav-menu.open').forEach(function(m) { m.classList.remove('open'); });
+        if (!wasOpen) menu.classList.add('open');
+    });
+});
+document.addEventListener('click', function() {
+    document.querySelectorAll('.nav-menu.open').forEach(function(m) { m.classList.remove('open'); });
+});
+</script>
+</body>
+</html>
